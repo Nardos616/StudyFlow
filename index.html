@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow – University Student Planner</title>
+  <meta name="description" content="A professional academic planner for university students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Mobile sidebar overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIDEBAR NAVIGATION
+  ═══════════════════════════════════════════════════════ -->
+  <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">StudyFlow</span>
+    </div>
+
+    <!-- Collapse toggle (desktop) -->
+    <button id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Toggle sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Navigation links -->
+    <nav class="sidebar-nav" role="menubar">
+      <a href="#" class="nav-link active" data-page="dashboard" role="menuitem" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="courses" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="nav-label">My Courses</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="timetable" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Timetable</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="assignments" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Assignments</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="examinations" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Examinations</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="tasks" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Study Tasks</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="calendar" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="16" r="1" fill="currentColor"/>
+            <circle cx="12" cy="16" r="1" fill="currentColor"/>
+            <circle cx="16" cy="16" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nav-label">Calendar</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="goals" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nav-label">Study Goals</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="progress" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Progress</span>
+      </a>
+
+      <a href="#" class="nav-link" data-page="settings" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="nav-label">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="sidebar-footer">
+      <button id="theme-toggle-sidebar" class="theme-btn" aria-label="Toggle theme">
+        <span class="nav-icon" aria-hidden="true" id="theme-icon-sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT WRAPPER
+  ═══════════════════════════════════════════════════════ -->
+  <div id="main-wrapper" class="main-wrapper">
+
+    <!-- Top bar (mobile hamburger) -->
+    <header class="top-bar" role="banner">
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="top-bar-title" id="top-bar-title">Dashboard</span>
+      <div class="top-bar-actions">
+        <button id="theme-toggle-mobile" class="icon-btn" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" id="theme-icon-mobile">
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── MAIN CONTENT ─────────────────────────────────── -->
+    <main id="main-content" class="main-content" role="main">
+
+      <!-- ══════════════════════════════════════════
+           DASHBOARD SECTION
+      ══════════════════════════════════════════ -->
+      <section id="dashboard" class="page-section active" aria-labelledby="dashboard-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="dashboard-heading" class="page-title">
+              Welcome back, <span id="welcome-name">Student</span>! 👋
+            </h1>
+            <p class="page-subtitle" id="current-date">Loading date…</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="dashboard-quick-add" data-page="assignments">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Quick Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-cards-grid">
+          <article class="stat-card stat-card--courses" aria-label="Total courses">
+            <div class="stat-card-icon" style="--icon-bg: #EDE9FF; --icon-color: #6C63FF;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="stat-card-content">
+              <span class="stat-value" id="stat-total-courses">0</span>
+              <span class="stat-label">Total Courses</span>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--assignments" aria-label="Pending assignments">
+            <div class="stat-card-icon" style="--icon-bg: #FFF0F0; --icon-color: #EF4444;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="stat-card-content">
+              <span class="stat-value" id="stat-pending-assignments">0</span>
+              <span class="stat-label">Pending Assignments</span>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--exams" aria-label="Upcoming exams">
+            <div class="stat-card-icon" style="--icon-bg: #FFF7E6; --icon-color: #F59E0B;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-card-content">
+              <span class="stat-value" id="stat-upcoming-exams">0</span>
+              <span class="stat-label">Upcoming Exams</span>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--tasks" aria-label="Completed tasks">
+            <div class="stat-card-icon" style="--icon-bg: #E6FFF5; --icon-color: #10B981;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stat-card-content">
+              <span class="stat-value" id="stat-completed-tasks">0</span>
+              <span class="stat-label">Completed Tasks</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dashboard two-column grid -->
+        <div class="dashboard-grid">
+          <!-- Today's classes -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h2 class="card-title">Today's Classes</h2>
+              <a href="#" class="card-link" data-page="timetable">View all</a>
+            </div>
+            <div id="today-classes-container" class="card-body">
+              <div class="empty-state empty-state--small">
+                <span class="empty-icon">📚</span>
+                <p>No classes scheduled today.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming assignments -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h2 class="card-title">Upcoming Assignments</h2>
+              <a href="#" class="card-link" data-page="assignments">View all</a>
+            </div>
+            <div id="upcoming-assignments-container" class="card-body">
+              <div class="empty-state empty-state--small">
+                <span class="empty-icon">✅</span>
+                <p>No pending assignments.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming exams -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h2 class="card-title">Upcoming Exams</h2>
+              <a href="#" class="card-link" data-page="examinations">View all</a>
+            </div>
+            <div id="upcoming-exams-container" class="card-body">
+              <div class="empty-state empty-state--small">
+                <span class="empty-icon">🎯</span>
+                <p>No upcoming exams.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent activity -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Activity</h2>
+            </div>
+            <div class="card-body">
+              <ul id="recent-activity-list" class="activity-list">
+                <li class="empty-state empty-state--small">
+                  <span class="empty-icon">🕐</span>
+                  <p>No recent activity.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly progress -->
+        <div class="dashboard-card dashboard-card--full">
+          <div class="card-header">
+            <h2 class="card-title">Weekly Study Progress</h2>
+            <span class="progress-pct" id="weekly-progress-pct">0%</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-track">
+              <div class="progress-fill" id="weekly-progress-bar" style="width: 0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <p class="text-muted text-sm mt-2" id="weekly-progress-label">Complete study tasks to track your weekly progress.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           COURSES SECTION
+      ══════════════════════════════════════════ -->
+      <section id="courses" class="page-section" aria-labelledby="courses-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="courses-heading" class="page-title">My Courses</h1>
+            <p class="page-subtitle">Manage your enrolled courses</p>
+          </div>
+          <div class="page-actions">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="courses-search" placeholder="Search courses…" aria-label="Search courses" />
+            </div>
+            <button class="btn btn-primary" id="add-course-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Course
+            </button>
+          </div>
+        </div>
+        <div id="courses-grid" class="courses-grid">
+          <div class="empty-state">
+            <span class="empty-icon">📖</span>
+            <h3>No courses yet</h3>
+            <p>Add your first course to get started!</p>
+            <button class="btn btn-primary" id="add-course-empty-btn">Add Course</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           TIMETABLE SECTION
+      ══════════════════════════════════════════ -->
+      <section id="timetable" class="page-section" aria-labelledby="timetable-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="timetable-heading" class="page-title">Weekly Timetable</h1>
+            <p class="page-subtitle">Manage your class schedules</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-schedule-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Class
+            </button>
+          </div>
+        </div>
+        <div class="timetable-wrapper">
+          <div class="timetable-scroll">
+            <div id="timetable-grid" class="timetable-grid" role="grid" aria-label="Weekly timetable">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           ASSIGNMENTS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="assignments" class="page-section" aria-labelledby="assignments-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="assignments-heading" class="page-title">Assignments</h1>
+            <p class="page-subtitle">Track and manage your assignments</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-assignment-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Assignment
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="assignments-search" placeholder="Search assignments…" aria-label="Search assignments" />
+          </div>
+          <select id="assignments-filter-course" class="filter-select" aria-label="Filter by course">
+            <option value="">All Courses</option>
+          </select>
+          <select id="assignments-filter-priority" class="filter-select" aria-label="Filter by priority">
+            <option value="">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="assignments-filter-status" class="filter-select" aria-label="Filter by status">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="assignments-sort" class="filter-select" aria-label="Sort assignments">
+            <option value="deadline-asc">Deadline ↑</option>
+            <option value="deadline-desc">Deadline ↓</option>
+            <option value="priority">Priority</option>
+            <option value="title">Title</option>
+          </select>
+        </div>
+
+        <div id="assignments-list" class="assignments-list">
+          <div class="empty-state">
+            <span class="empty-icon">📝</span>
+            <h3>No assignments yet</h3>
+            <p>Add an assignment to start tracking deadlines.</p>
+            <button class="btn btn-primary" id="add-assignment-empty-btn">Add Assignment</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           EXAMINATIONS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="examinations" class="page-section" aria-labelledby="exams-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="exams-heading" class="page-title">Examinations</h1>
+            <p class="page-subtitle">Plan and track your upcoming exams</p>
+          </div>
+          <div class="page-actions">
+            <select id="exams-filter-course" class="filter-select" aria-label="Filter exams by course">
+              <option value="">All Courses</option>
+            </select>
+            <button class="btn btn-primary" id="add-exam-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Exam
+            </button>
+          </div>
+        </div>
+        <div id="exams-list" class="exams-list">
+          <div class="empty-state">
+            <span class="empty-icon">🎓</span>
+            <h3>No exams scheduled</h3>
+            <p>Add an exam to start planning your preparation.</p>
+            <button class="btn btn-primary" id="add-exam-empty-btn">Add Exam</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           STUDY TASKS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="tasks" class="page-section" aria-labelledby="tasks-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="tasks-heading" class="page-title">Study Tasks</h1>
+            <p class="page-subtitle">Manage your daily study tasks</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-task-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Task
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <select id="tasks-filter-priority" class="filter-select" aria-label="Filter tasks by priority">
+            <option value="">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="tasks-filter-status" class="filter-select" aria-label="Filter tasks by status">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <!-- Daily progress -->
+        <div class="daily-progress-card">
+          <div class="daily-progress-header">
+            <span>Daily Progress</span>
+            <span id="tasks-progress-pct">0 / 0 tasks</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill--tasks" id="tasks-progress-bar" style="width: 0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+
+        <div id="tasks-list" class="tasks-list">
+          <div class="empty-state">
+            <span class="empty-icon">✏️</span>
+            <h3>No tasks yet</h3>
+            <p>Add study tasks to stay on top of your workload.</p>
+            <button class="btn btn-primary" id="add-task-empty-btn">Add Task</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           CALENDAR SECTION
+      ══════════════════════════════════════════ -->
+      <section id="calendar" class="page-section" aria-labelledby="calendar-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="calendar-heading" class="page-title">Academic Calendar</h1>
+            <p class="page-subtitle">View all events, classes, and deadlines</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="calendar-view-toggle" aria-pressed="false">Weekly View</button>
+            <button class="btn btn-primary" id="add-event-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Event
+            </button>
+          </div>
+        </div>
+
+        <!-- Month navigation -->
+        <div class="calendar-nav" role="navigation" aria-label="Month navigation">
+          <button class="icon-btn" id="cal-prev-btn" aria-label="Previous month">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h2 class="calendar-month-label" id="calendar-month-label">Month Year</h2>
+          <button class="icon-btn" id="cal-next-btn" aria-label="Next month">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="calendar-container" class="calendar-container">
+          <!-- Month view -->
+          <div id="calendar-month-view" class="calendar-month-view">
+            <div class="calendar-day-headers" role="row" aria-label="Days of week">
+              <span role="columnheader">Sun</span>
+              <span role="columnheader">Mon</span>
+              <span role="columnheader">Tue</span>
+              <span role="columnheader">Wed</span>
+              <span role="columnheader">Thu</span>
+              <span role="columnheader">Fri</span>
+              <span role="columnheader">Sat</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendar days">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <!-- Weekly view (toggled) -->
+          <div id="calendar-week-view" class="calendar-week-view hidden">
+            <div id="calendar-week-grid" class="calendar-week-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="calendar-legend" aria-label="Calendar legend">
+          <span class="legend-item"><span class="legend-dot legend-dot--assignment"></span>Assignment</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--exam"></span>Exam</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--class"></span>Class</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--event"></span>Event</span>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           STUDY GOALS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="goals" class="page-section" aria-labelledby="goals-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="goals-heading" class="page-title">Study Goals</h1>
+            <p class="page-subtitle">Set and track your academic goals</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="add-goal-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              Add Goal
+            </button>
+          </div>
+        </div>
+        <div id="goals-list" class="goals-list">
+          <div class="empty-state">
+            <span class="empty-icon">🎯</span>
+            <h3>No goals yet</h3>
+            <p>Set a study goal to stay motivated and track progress.</p>
+            <button class="btn btn-primary" id="add-goal-empty-btn">Add Goal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           PROGRESS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="progress" class="page-section" aria-labelledby="progress-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="progress-heading" class="page-title">Academic Progress</h1>
+            <p class="page-subtitle">Your productivity and performance overview</p>
+          </div>
+        </div>
+
+        <div class="progress-charts-grid">
+          <!-- Assignments chart -->
+          <div class="chart-card">
+            <h2 class="chart-title">Assignments</h2>
+            <div class="donut-chart-wrapper">
+              <div class="donut-chart" id="assignments-chart" role="img" aria-label="Assignments completion chart">
+                <span class="donut-center-text" id="assignments-chart-pct">0%</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--success);"></span>
+                <span>Completed: <strong id="assignments-chart-completed">0</strong></span>
+              </div>
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--danger);"></span>
+                <span>Pending: <strong id="assignments-chart-pending">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks chart -->
+          <div class="chart-card">
+            <h2 class="chart-title">Study Tasks</h2>
+            <div class="donut-chart-wrapper">
+              <div class="donut-chart" id="tasks-chart" role="img" aria-label="Tasks completion chart">
+                <span class="donut-center-text" id="tasks-chart-pct">0%</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--success);"></span>
+                <span>Completed: <strong id="tasks-chart-completed">0</strong></span>
+              </div>
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--warning);"></span>
+                <span>Pending: <strong id="tasks-chart-pending">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Goals chart -->
+          <div class="chart-card">
+            <h2 class="chart-title">Study Goals</h2>
+            <div class="donut-chart-wrapper">
+              <div class="donut-chart" id="goals-chart" role="img" aria-label="Goals completion chart">
+                <span class="donut-center-text" id="goals-chart-pct">0%</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--primary);"></span>
+                <span>Achieved: <strong id="goals-chart-completed">0</strong></span>
+              </div>
+              <div class="chart-legend-item">
+                <span class="legend-swatch" style="background: var(--text-muted);"></span>
+                <span>In Progress: <strong id="goals-chart-pending">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly productivity bar chart -->
+          <div class="chart-card chart-card--wide">
+            <h2 class="chart-title">Weekly Productivity</h2>
+            <div id="weekly-productivity-chart" class="bar-chart" role="img" aria-label="Weekly productivity bar chart">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           SETTINGS SECTION
+      ══════════════════════════════════════════ -->
+      <section id="settings" class="page-section" aria-labelledby="settings-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="settings-heading" class="page-title">Settings</h1>
+            <p class="page-subtitle">Customize your StudyFlow experience</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Profile card -->
+          <div class="settings-card">
+            <h2 class="settings-card-title">Profile</h2>
+            <div class="settings-field">
+              <label for="settings-display-name" class="settings-label">Display Name</label>
+              <input type="text" id="settings-display-name" class="settings-input" placeholder="Enter your name" maxlength="60" />
+            </div>
+            <button class="btn btn-primary" id="save-name-btn">Save Name</button>
+          </div>
+
+          <!-- Appearance card -->
+          <div class="settings-card">
+            <h2 class="settings-card-title">Appearance</h2>
+            <div class="settings-field">
+              <label class="settings-label">Theme</label>
+              <div class="theme-toggle-row">
+                <span class="text-sm">Light</span>
+                <button class="toggle-switch" id="theme-toggle-settings" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+                  <span class="toggle-thumb"></span>
+                </button>
+                <span class="text-sm">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data card -->
+          <div class="settings-card">
+            <h2 class="settings-card-title">Data Management</h2>
+            <div class="settings-actions">
+              <button class="btn btn-secondary" id="export-data-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Export Data
+              </button>
+              <button class="btn btn-danger" id="clear-data-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Clear All Data
+              </button>
+            </div>
+          </div>
+
+          <!-- About card -->
+          <div class="settings-card">
+            <h2 class="settings-card-title">About StudyFlow</h2>
+            <p class="text-muted text-sm">Version 1.0.0</p>
+            <p class="text-muted text-sm mt-2">A professional university student planner built with HTML5, CSS3, and Vanilla JavaScript. All data is stored locally in your browser.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL OVERLAY
+  ═══════════════════════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-container" role="document">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Modal Title</h2>
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <!-- Dynamic form content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST NOTIFICATIONS
+  ═══════════════════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container" role="alert" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════════════ -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
