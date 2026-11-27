@@ -167,7 +167,7 @@ function closeMobileSidebar() {
   const overlay  = document.getElementById('sidebar-overlay');
   const hamburger = document.getElementById('hamburger-btn');
   if (sidebar)  sidebar.classList.remove('mobile-open');
-  if (overlay)  overlay.classList.remove('visible');
+  if (overlay)  overlay.classList.remove('active');
   if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
 }
 
@@ -187,7 +187,7 @@ function attachNavListeners() {
   if (hamburger) {
     hamburger.addEventListener('click', () => {
       const isOpen = sidebar.classList.toggle('mobile-open');
-      overlay.classList.toggle('visible', isOpen);
+      overlay.classList.toggle('active', isOpen);
       hamburger.setAttribute('aria-expanded', String(isOpen));
     });
   }
@@ -198,7 +198,7 @@ function attachNavListeners() {
   const mainWrapper = document.getElementById('main-wrapper');
   if (collapseBtn) {
     collapseBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('collapsed');
+      sidebar.classList.toggle('sidebar-collapsed');
       mainWrapper.classList.toggle('sidebar-collapsed');
     });
   }
@@ -221,7 +221,7 @@ function openModal(title, formHtml, onSubmit) {
   titleEl.textContent = title;
   bodyEl.innerHTML = formHtml;
   overlay.setAttribute('aria-hidden', 'false');
-  overlay.classList.add('visible');
+  overlay.classList.add('active');
 
   // Remove previous handler
   if (_modalSubmitHandler) {
@@ -248,7 +248,7 @@ function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   const bodyEl  = document.getElementById('modal-body');
   if (!overlay) return;
-  overlay.classList.remove('visible');
+  overlay.classList.remove('active');
   overlay.setAttribute('aria-hidden', 'true');
   if (bodyEl) {
     const form = bodyEl.querySelector('form');
