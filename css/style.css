@@ -17,8 +17,8 @@
   /* Backgrounds */
   --bg-main:          #F0F2F5;
   --bg-card:          #FFFFFF;
-  --bg-sidebar:       #1E1B4B;
-  --bg-sidebar-hover: #2d2960;
+  --bg-sidebar:       #FFFFFF;
+  --bg-sidebar-hover: #F4F3FF;
   --bg-input:         #FFFFFF;
 
   /* Text */
@@ -26,8 +26,8 @@
   --text-secondary:   #64748B;
   --text-muted:       #94A3B8;
   --text-on-primary:  #FFFFFF;
-  --text-sidebar:     rgba(255, 255, 255, 0.75);
-  --text-sidebar-active: #FFFFFF;
+  --text-sidebar:     #64748B;
+  --text-sidebar-active: #6C63FF;
 
   /* Borders */
   --border:           #E2E8F0;
@@ -49,9 +49,9 @@
   --info-light:       #DBEAFE;
 
   /* Sizing */
-  --sidebar-width:    260px;
-  --sidebar-collapsed-width: 70px;
-  --topbar-height:    60px;
+  --sidebar-width:    220px;
+  --sidebar-collapsed-width: 60px;
+  --topbar-height:    56px;
   --radius-sm:        8px;
   --radius-md:        12px;
   --radius-lg:        16px;
@@ -70,9 +70,11 @@
 [data-theme="dark"] {
   --bg-main:          #0F0E17;
   --bg-card:          #1A1928;
-  --bg-sidebar:       #0D0C1A;
-  --bg-sidebar-hover: #1a1835;
+  --bg-sidebar:       #13121F;
+  --bg-sidebar-hover: #1e1c30;
   --bg-input:         #1A1928;
+  --text-sidebar:     rgba(255,255,255,0.65);
+  --text-sidebar-active: #FFFFFF;
 
   --text-primary:     #E8E8F0;
   --text-secondary:   #A0A0B8;
@@ -204,14 +206,16 @@ h1, h2, h3, h4, h5, h6 {
   width: var(--sidebar-width);
   height: 100vh;
   background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   z-index: 200;
-  overflow: hidden;
+  overflow: visible;
   transition:
     width var(--transition-slow),
     transform var(--transition-slow),
     background-color var(--transition-slow);
+  box-shadow: 2px 0 12px rgba(0,0,0,0.04);
 }
 
 /* Collapsed state (desktop) */
@@ -226,6 +230,7 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
   width: 0;
   overflow: hidden;
+  white-space: nowrap;
 }
 
 .sidebar.sidebar-collapsed .sidebar-brand {
@@ -251,8 +256,8 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 22px 20px;
+  gap: 10px;
+  padding: 18px 16px 14px;
   flex-shrink: 0;
   transition: padding var(--transition-slow), justify-content var(--transition-slow);
 }
@@ -261,8 +266,8 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   border-radius: var(--radius-md);
   color: white;
@@ -270,9 +275,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .brand-name {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
-  color: #fff;
+  color: var(--text-primary);
   letter-spacing: -0.5px;
   white-space: nowrap;
   transition: opacity var(--transition-slow), width var(--transition-slow);
@@ -281,26 +286,28 @@ h1, h2, h3, h4, h5, h6 {
 /* Collapse toggle */
 .sidebar-collapse-btn {
   position: absolute;
-  top: 72px;
-  right: -14px;
-  width: 28px;
-  height: 28px;
-  background: var(--bg-card);
-  border: 2px solid var(--border);
-  border-radius: var(--radius-full);
+  top: 66px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary);
-  box-shadow: 0 2px 8px var(--shadow);
-  z-index: 10;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  color: #64748B;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 999;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .sidebar-collapse-btn:hover {
   background: var(--primary);
-  color: white;
+  color: #fff;
   border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(108,99,255,0.35);
 }
 
 .sidebar-collapse-btn svg {
@@ -310,7 +317,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Nav links */
 .sidebar-nav {
   flex: 1;
-  padding: 8px 12px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -327,11 +334,11 @@ h1, h2, h3, h4, h5, h6 {
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 10px;
+  padding: 9px 12px;
   border-radius: var(--radius-md);
   color: var(--text-sidebar);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   white-space: nowrap;
   position: relative;
@@ -343,13 +350,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-link:hover {
   background: var(--bg-sidebar-hover);
-  color: #fff;
+  color: var(--primary);
 }
 
 .nav-link.active {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(108, 99, 255, 0.4);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: none;
 }
 
 .nav-icon {
@@ -357,8 +365,8 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .nav-label {
@@ -388,19 +396,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Sidebar footer */
 .sidebar-footer {
-  padding: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .theme-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 10px;
+  padding: 9px 12px;
   border-radius: var(--radius-md);
   color: var(--text-sidebar);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   width: 100%;
   transition: background-color var(--transition-fast), color var(--transition-fast);
@@ -408,7 +416,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-btn:hover {
   background: var(--bg-sidebar-hover);
-  color: #fff;
+  color: var(--primary);
 }
 
 /* ───────────────────────────────────────────────────────────────
