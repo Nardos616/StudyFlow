@@ -155,7 +155,7 @@
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="nav-label">Light Mode</span>
+        <span class="nav-label">Dark Mode</span>
       </button>
     </div>
   </aside>
@@ -196,10 +196,30 @@
             <p class="page-subtitle" id="current-date">Loading date…</p>
           </div>
           <div class="page-actions">
-            <button class="btn btn-primary" id="dashboard-quick-add" data-page="assignments">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-              Quick Add
-            </button>
+            <div class="quick-add-wrapper">
+              <button class="btn btn-primary" id="dashboard-quick-add" aria-haspopup="true" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                Quick Add
+              </button>
+              <div id="quick-add-dropdown" class="quick-add-dropdown" role="menu">
+                <button class="quick-add-option" data-action="course" role="menuitem">
+                  <span class="quick-add-icon">📖</span>
+                  <span>Add Course</span>
+                </button>
+                <button class="quick-add-option" data-action="assignment" role="menuitem">
+                  <span class="quick-add-icon">📝</span>
+                  <span>Add Assignment</span>
+                </button>
+                <button class="quick-add-option" data-action="exam" role="menuitem">
+                  <span class="quick-add-icon">🎓</span>
+                  <span>Add Examination</span>
+                </button>
+                <button class="quick-add-option" data-action="task" role="menuitem">
+                  <span class="quick-add-icon">✅</span>
+                  <span>Add Study Task</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 

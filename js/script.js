@@ -77,9 +77,9 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   AppState.settings.theme = theme;
 
-  // Sidebar theme button text
+  // Sidebar theme button text: show the action the user can take (opposite of current theme)
   const sidebarThemeLabel = document.querySelector('#theme-toggle-sidebar .nav-label');
-  if (sidebarThemeLabel) sidebarThemeLabel.textContent = theme === 'dark' ? 'Dark Mode' : 'Light Mode';
+  if (sidebarThemeLabel) sidebarThemeLabel.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
 
   // Sidebar icon swap
   updateThemeIcon('theme-icon-sidebar', theme);
@@ -459,9 +459,14 @@ function renderTodayClasses() {
   container.innerHTML = todays.map(entry => {
     const course = getCourseById(entry.courseId);
     const color  = course ? course.color : '#6C63FF';
-    return `<div class="today-class-item" style="border-left:3px solid ${escHtml(color)}">
-      <div class="today-class-name">${escHtml(course ? course.name : 'Unknown Course')}</div>
-      <div class="today-class-time text-muted text-sm">${escHtml(entry.startTime)} – ${escHtml(entry.endTime)}${entry.classroom ? ' · ' + escHtml(entry.classroom) : ''}</div>
+    const name   = course ? course.name : 'Unknown Course';
+    const code   = course ? course.code : '';
+    return `<div class="today-class-item">
+      <div class="today-class-color" style="background:${escHtml(color)}"></div>
+      <div class="today-class-info">
+        <div class="today-class-name">${escHtml(name)}${code ? ` <span class="today-class-code">${escHtml(code)}</span>` : ''}</div>
+        <div class="today-class-time">${escHtml(entry.startTime)} – ${escHtml(entry.endTime)}${entry.classroom ? ' · 📍 ' + escHtml(entry.classroom) : ''}</div>
+      </div>
     </div>`;
   }).join('');
 }
@@ -479,16 +484,44 @@ function renderUpcomingAssignments() {
     container.innerHTML = `<div class="empty-state empty-state--small"><span class="empty-icon">✅</span><p>No pending assignments.</p></div>`;
     return;
   }
+
+  const statusLabel = { overdue: '⚠ Overdue', 'due-today': '⏰ Due Today', 'due-soon': '🔔 Due Soon', upcoming: formatDate };
   container.innerHTML = upcoming.map(a => {
     const status = getDeadlineStatus(a.deadline, a.completed);
-    return `<div class="upcoming-item">
-      <div class="upcoming-item-left">
-        <span class="upcoming-item-title">${escHtml(a.title)}</span>
-        ${courseBadge(a.courseId)}
+    const priorityMap = { high: 'badge-high', medium: 'badge-medium', low: 'badge-low' };
+    const priorityCls = priorityMap[(a.priority || '').toLowerCase()] || 'badge-medium';
+    let statusHtml;
+    if (status === 'overdue') statusHtml = `<span class="badge badge-overdue">⚠ Overdue</span>`;
+    else if (status === 'due-today') statusHtml = `<span class="badge badge-due-today">⏰ Due Today</span>`;
+    else if (status === 'due-soon') statusHtml = `<span class="badge badge-due-soon">🔔 Due Soon</span>`;
+    else statusHtml = `<span class="text-muted text-xs">${a.deadline ? formatDate(a.deadline) : 'No deadline'}</span>`;
+
+    const course = getCourseById(a.courseId);
+    const courseText = course ? escHtml(course.name) : '';
+
+    return `<div class="dash-assignment-item" data-id="${escHtml(a.id)}">
+      <button class="dash-assignment-check" data-id="${escHtml(a.id)}" aria-label="Mark complete" title="Mark complete">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="dash-assignment-info">
+        <span class="dash-assignment-title">${escHtml(a.title)}</span>
+        <div class="dash-assignment-meta">
+          ${courseText ? `<span class="text-xs text-muted">${courseText}</span>` : ''}
+          <span class="badge ${priorityCls}">${escHtml(a.priority || '')}</span>
+          ${statusHtml}
+        </div>
       </div>
-      <span class="deadline-badge deadline-badge--${status}">${formatDate(a.deadline)}</span>
     </div>`;
   }).join('');
+
+  container.querySelectorAll('.dash-assignment-check').forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggleAssignment(btn.dataset.id);
+      // Re-render dashboard widgets after toggle
+      renderUpcomingAssignments();
+      updateStatCards();
+    });
+  });
 }
 
 function renderUpcomingExams() {
@@ -517,6 +550,18 @@ function renderUpcomingExams() {
   }).join('');
 }
 
+function getActivityIcon(text) {
+  const t = (text || '').toLowerCase();
+  if (t.includes('course'))      return '📖';
+  if (t.includes('assignment'))  return '📝';
+  if (t.includes('task'))        return '✅';
+  if (t.includes('exam'))        return '🎓';
+  if (t.includes('goal'))        return '🎯';
+  if (t.includes('schedule') || t.includes('class')) return '📅';
+  if (t.includes('event'))       return '📌';
+  return '📋';
+}
+
 function renderRecentActivities() {
   const list = document.getElementById('recent-activity-list');
   if (!list) return;
@@ -527,10 +572,11 @@ function renderRecentActivities() {
   }
   list.innerHTML = recent.map(a => {
     const timeAgo = formatTimeAgo(a.time);
+    const icon = getActivityIcon(a.text);
     return `<li class="activity-item">
-      <span class="activity-dot"></span>
+      <span class="activity-icon">${icon}</span>
       <span class="activity-text">${escHtml(a.text)}</span>
-      <span class="activity-time text-muted text-sm">${escHtml(timeAgo)}</span>
+      <span class="activity-time">${escHtml(timeAgo)}</span>
     </li>`;
   }).join('');
 }
@@ -539,10 +585,11 @@ function formatTimeAgo(isoStr) {
   if (!isoStr) return '';
   const diff = Date.now() - new Date(isoStr).getTime();
   const mins  = Math.floor(diff / 60000);
-  if (mins < 1)  return 'just now';
+  if (mins < 1)  return 'Just now';
   if (mins < 60) return `${mins}m ago`;
   const hrs = Math.floor(mins / 60);
   if (hrs < 24)  return `${hrs}h ago`;
+  if (hrs < 48)  return 'Yesterday';
   return `${Math.floor(hrs / 24)}d ago`;
 }
 
@@ -2241,6 +2288,65 @@ function checkNotifications() {
    SECTION 19 – INITIALIZATION
    ============================================================ */
 
+function attachQuickAddDropdown() {
+  const btn = document.getElementById('dashboard-quick-add');
+  const dropdown = document.getElementById('quick-add-dropdown');
+  if (!btn || !dropdown) return;
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = dropdown.classList.contains('quick-add-open');
+    dropdown.classList.toggle('quick-add-open', !isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  dropdown.querySelectorAll('.quick-add-option').forEach(opt => {
+    opt.addEventListener('click', e => {
+      e.stopPropagation();
+      dropdown.classList.remove('quick-add-open');
+      btn.setAttribute('aria-expanded', 'false');
+      const action = opt.dataset.action;
+      if (action === 'course') {
+        showPage('courses');
+        openAddCourseModal();
+      } else if (action === 'assignment') {
+        showPage('assignments');
+        openAddAssignmentModal();
+      } else if (action === 'exam') {
+        showPage('examinations');
+        openAddExamModal();
+      } else if (action === 'task') {
+        showPage('tasks');
+        openAddTaskModal();
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    dropdown.classList.remove('quick-add-open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function attachStatCardClicks() {
+  const mapping = {
+    'stat-total-courses':       'courses',
+    'stat-pending-assignments': 'assignments',
+    'stat-upcoming-exams':      'examinations',
+    'stat-completed-tasks':     'tasks',
+  };
+  Object.entries(mapping).forEach(([elId, page]) => {
+    // The stat value is inside a .stat-card article – find the card
+    const valueEl = document.getElementById(elId);
+    if (!valueEl) return;
+    const card = valueEl.closest('.stat-card');
+    if (card) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => showPage(page));
+    }
+  });
+}
+
 function attachAllListeners() {
   attachNavListeners();
   attachModalListeners();
@@ -2255,10 +2361,12 @@ function attachAllListeners() {
   // Page-level add buttons
   document.getElementById('add-course-btn')?.addEventListener('click', openAddCourseModal);
   document.getElementById('add-schedule-btn')?.addEventListener('click', openAddScheduleModal);
-  document.getElementById('dashboard-quick-add')?.addEventListener('click', () => {
-    showPage('assignments');
-    openAddAssignmentModal();
-  });
+
+  // Quick Add dropdown
+  attachQuickAddDropdown();
+
+  // Stat card clicks
+  attachStatCardClicks();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
