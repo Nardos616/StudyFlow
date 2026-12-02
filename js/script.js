@@ -127,6 +127,7 @@ const PAGE_TITLES = {
   goals:        'Study Goals',
   progress:     'Progress',
   settings:     'Settings',
+  gpa:          'GPA Calculator',
 };
 
 const PAGE_RENDERERS = {
@@ -140,6 +141,7 @@ const PAGE_RENDERERS = {
   goals:        () => renderGoals(),
   progress:     renderProgress,
   settings:     renderSettings,
+  gpa:          () => { if (!gpaInitialized) { initGpaCalculator(); gpaInitialized = true; } renderGpaTable(); },
 };
 
 function showPage(pageId) {
@@ -2376,3 +2378,235 @@ document.addEventListener('DOMContentLoaded', () => {
   // Notifications after slight delay so UI is ready
   setTimeout(checkNotifications, 1000);
 });
+
+/* ============================================================
+   GPA CALCULATOR MODULE
+   ============================================================ */
+
+// -- Configuration: edit these values to match your university's grading scale --
+const GPA_GRADE_POINTS = {
+  'A+': 4.0,
+  'A':  4.0,
+  'A-': 3.7,
+  'B+': 3.3,
+  'B':  3.0,
+  'B-': 2.7,
+  'C+': 2.3,
+  'C':  2.0,
+  'C-': 1.7,
+  'D':  1.0,
+  'F':  0.0,
+};
+
+const GPA_STORAGE_KEY = 'sf_gpa_courses';
+let gpaCourses = [];
+let gpaEditId = null;
+let gpaInitialized = false;
+
+// -- Storage helpers --
+
+function loadGpaCourses() {
+  try {
+    const raw = localStorage.getItem(GPA_STORAGE_KEY);
+    gpaCourses = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(gpaCourses)) gpaCourses = [];
+  } catch {
+    gpaCourses = [];
+  }
+}
+
+function saveGpaCourses() {
+  try {
+    localStorage.setItem(GPA_STORAGE_KEY, JSON.stringify(gpaCourses));
+  } catch {}
+}
+
+// -- Calculation --
+
+function calculateGPA() {
+  const totalCourses = gpaCourses.length;
+  let totalCredits = 0;
+  let totalPoints = 0;
+
+  gpaCourses.forEach(course => {
+    const credits = Number(course.credits);
+    const pts = credits * (GPA_GRADE_POINTS[course.grade] ?? 0);
+    totalCredits += credits;
+    totalPoints  += pts;
+  });
+
+  const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
+  return { totalCourses, totalCredits, totalPoints, gpa };
+}
+
+// -- Render --
+
+function renderGpaTable() {
+  const tbody      = document.getElementById('gpa-table-body');
+  const emptyState = document.getElementById('gpa-empty-state');
+  if (!tbody) return;
+
+  const { totalCourses, totalCredits, totalPoints, gpa } = calculateGPA();
+
+  // Update summary cards
+  const elCourses = document.getElementById('gpa-total-courses');
+  const elCredits = document.getElementById('gpa-total-credits');
+  const elPoints  = document.getElementById('gpa-total-points');
+  const elResult  = document.getElementById('gpa-result');
+  if (elCourses) elCourses.textContent = totalCourses;
+  if (elCredits) elCredits.textContent = totalCredits;
+  if (elPoints)  elPoints.textContent  = totalPoints.toFixed(2);
+  if (elResult)  elResult.textContent  = gpa.toFixed(2);
+
+  // Toggle empty state
+  if (emptyState) emptyState.style.display = gpaCourses.length ? 'none' : 'block';
+
+  // Rebuild table rows
+  if (!gpaCourses.length) {
+    tbody.innerHTML = '';
+    return;
+  }
+
+  tbody.innerHTML = gpaCourses.map(course => {
+    const gradePoints = (Number(course.credits) * (GPA_GRADE_POINTS[course.grade] ?? 0)).toFixed(2);
+    return `<tr>
+      <td>${escHtml(course.name)}</td>
+      <td>${escHtml(course.code)}</td>
+      <td>${escHtml(String(course.credits))}</td>
+      <td><span class="gpa-grade-badge">${escHtml(course.grade)}</span></td>
+      <td>${gradePoints}</td>
+      <td>
+        <div class="gpa-actions-cell">
+          <button class="gpa-btn-edit" data-id="${escHtml(course.id)}" aria-label="Edit course">Edit</button>
+          <button class="gpa-btn-delete" data-id="${escHtml(course.id)}" aria-label="Delete course">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // Attach row button listeners
+  tbody.querySelectorAll('.gpa-btn-edit').forEach(btn =>
+    btn.addEventListener('click', () => handleGpaEdit(btn.dataset.id)));
+  tbody.querySelectorAll('.gpa-btn-delete').forEach(btn =>
+    btn.addEventListener('click', () => handleGpaDelete(btn.dataset.id)));
+}
+
+// -- Initialise (called once on first navigation to GPA page) --
+
+function initGpaCalculator() {
+  loadGpaCourses();
+
+  const addBtn = document.getElementById('gpa-add-btn');
+  if (addBtn) addBtn.addEventListener('click', handleGpaAdd);
+}
+
+// -- Form handlers --
+
+function handleGpaAdd() {
+  const nameEl    = document.getElementById('gpa-course-name');
+  const codeEl    = document.getElementById('gpa-course-code');
+  const creditsEl = document.getElementById('gpa-credit-hours');
+  const gradeEl   = document.getElementById('gpa-grade');
+
+  const name    = nameEl    ? nameEl.value.trim()    : '';
+  const code    = codeEl    ? codeEl.value.trim()    : '';
+  const credits = creditsEl ? creditsEl.value.trim() : '';
+  const grade   = gradeEl   ? gradeEl.value          : '';
+
+  // Validation
+  if (!name) {
+    showToast('Course name is required.', 'error');
+    if (nameEl) nameEl.focus();
+    return;
+  }
+  if (!code) {
+    showToast('Course code is required.', 'error');
+    if (codeEl) codeEl.focus();
+    return;
+  }
+  const creditsNum = parseInt(credits, 10);
+  if (!credits || isNaN(creditsNum) || creditsNum < 1 || creditsNum > 6) {
+    showToast('Credit hours must be a whole number between 1 and 6.', 'error');
+    if (creditsEl) creditsEl.focus();
+    return;
+  }
+  if (!grade || !(grade in GPA_GRADE_POINTS)) {
+    showToast('Please select a valid grade.', 'error');
+    if (gradeEl) gradeEl.focus();
+    return;
+  }
+
+  if (gpaEditId) {
+    // Update existing
+    const idx = gpaCourses.findIndex(c => c.id === gpaEditId);
+    if (idx !== -1) {
+      gpaCourses[idx] = { ...gpaCourses[idx], name, code, credits: creditsNum, grade };
+    }
+    showToast('Course updated.', 'success');
+  } else {
+    // Add new
+    gpaCourses.push({ id: generateId(), name, code, credits: creditsNum, grade });
+    showToast('Course added!', 'success');
+  }
+
+  saveGpaCourses();
+  renderGpaTable();
+  resetGpaForm();
+}
+
+function handleGpaDelete(id) {
+  const course = gpaCourses.find(c => c.id === id);
+  if (!course) return;
+  if (!confirm(`Delete "${course.name}" from your GPA calculation?\nThis cannot be undone.`)) return;
+
+  gpaCourses = gpaCourses.filter(c => c.id !== id);
+  saveGpaCourses();
+  renderGpaTable();
+  showToast('Course removed.', 'info');
+
+  // If we were editing this course, reset the form
+  if (gpaEditId === id) resetGpaForm();
+}
+
+function handleGpaEdit(id) {
+  const course = gpaCourses.find(c => c.id === id);
+  if (!course) return;
+
+  const nameEl    = document.getElementById('gpa-course-name');
+  const codeEl    = document.getElementById('gpa-course-code');
+  const creditsEl = document.getElementById('gpa-credit-hours');
+  const gradeEl   = document.getElementById('gpa-grade');
+  const editIdEl  = document.getElementById('gpa-edit-id');
+  const addBtn    = document.getElementById('gpa-add-btn');
+
+  if (nameEl)    nameEl.value    = course.name;
+  if (codeEl)    codeEl.value    = course.code;
+  if (creditsEl) creditsEl.value = course.credits;
+  if (gradeEl)   gradeEl.value   = course.grade;
+  if (editIdEl)  editIdEl.value  = course.id;
+  if (addBtn)    addBtn.textContent = 'Update Course';
+
+  gpaEditId = id;
+
+  // Scroll form into view
+  const formCard = document.querySelector('.gpa-form-card');
+  if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetGpaForm() {
+  const nameEl    = document.getElementById('gpa-course-name');
+  const codeEl    = document.getElementById('gpa-course-code');
+  const creditsEl = document.getElementById('gpa-credit-hours');
+  const gradeEl   = document.getElementById('gpa-grade');
+  const editIdEl  = document.getElementById('gpa-edit-id');
+  const addBtn    = document.getElementById('gpa-add-btn');
+
+  if (nameEl)    nameEl.value    = '';
+  if (codeEl)    codeEl.value    = '';
+  if (creditsEl) creditsEl.value = '';
+  if (gradeEl)   gradeEl.value   = '';
+  if (editIdEl)  editIdEl.value  = '';
+  if (addBtn)    addBtn.textContent = 'Add Course';
+
+  gpaEditId = null;
+}
