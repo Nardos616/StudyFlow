@@ -128,6 +128,7 @@ const PAGE_TITLES = {
   progress:     'Progress',
   settings:     'Settings',
   gpa:          'GPA Calculator',
+  tracker:      'Study Tracker',
 };
 
 const PAGE_RENDERERS = {
@@ -142,6 +143,7 @@ const PAGE_RENDERERS = {
   progress:     renderProgress,
   settings:     renderSettings,
   gpa:          () => { if (!gpaInitialized) { initGpaCalculator(); gpaInitialized = true; } renderGpaTable(); },
+  tracker:      () => renderTrackerPage(),
 };
 
 function showPage(pageId) {
@@ -2609,4 +2611,299 @@ function resetGpaForm() {
   if (addBtn)    addBtn.textContent = 'Add Course';
 
   gpaEditId = null;
+}
+
+// =======================================================
+// STUDY SESSION TRACKER
+// =======================================================
+
+const TRACKER_KEY = 'sf_study_sessions';
+let trackerSessions = [];
+let trackerTimerInterval = null;
+let trackerStartTime = null;
+let trackerPausedElapsed = 0;
+let trackerPauseStart = null;
+let trackerState = 'idle'; // 'idle' | 'running' | 'paused'
+let trackerInitialized = false;
+
+function loadTrackerSessions() {
+  try {
+    const raw = localStorage.getItem(TRACKER_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+
+function saveTrackerSessions() {
+  try { localStorage.setItem(TRACKER_KEY, JSON.stringify(trackerSessions)); } catch {}
+}
+
+function formatDuration(ms) {
+  if (ms < 0) ms = 0;
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function formatTrackerTime(ms) {
+  if (ms < 0) ms = 0;
+  const totalMin = Math.floor(ms / 60000);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+function getElapsedMs() {
+  if (!trackerStartTime) return trackerPausedElapsed;
+  if (trackerState === 'paused') return trackerPausedElapsed;
+  return trackerPausedElapsed + (Date.now() - trackerStartTime.getTime());
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('tracker-timer');
+  if (!el) return;
+  el.textContent = formatDuration(getElapsedMs());
+  if (trackerState === 'running') {
+    el.classList.add('tracker-running');
+  } else {
+    el.classList.remove('tracker-running');
+  }
+}
+
+function startTrackerSession() {
+  const select = document.getElementById('tracker-course-select');
+  if (!select || !select.value) {
+    showToast('Please select a course first.', 'warning');
+    return;
+  }
+  trackerStartTime = new Date();
+  trackerPausedElapsed = 0;
+  trackerPauseStart = null;
+  trackerState = 'running';
+
+  const startBtn = document.getElementById('tracker-start-btn');
+  const pauseBtn = document.getElementById('tracker-pause-btn');
+  const endBtn   = document.getElementById('tracker-end-btn');
+  const infoEl   = document.getElementById('tracker-session-info');
+
+  if (startBtn) startBtn.style.display = 'none';
+  if (pauseBtn) {
+    pauseBtn.style.display = '';
+    pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg> Pause';
+  }
+  if (endBtn) endBtn.style.display = '';
+  if (select) select.disabled = true;
+
+  const timeStr = trackerStartTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  if (infoEl) infoEl.textContent = `Session started at ${timeStr}`;
+
+  trackerTimerInterval = setInterval(updateTimerDisplay, 1000);
+  updateTimerDisplay();
+}
+
+function pauseTrackerSession() {
+  if (trackerState !== 'running') return;
+  trackerPausedElapsed = getElapsedMs();
+  trackerPauseStart = Date.now();
+  clearInterval(trackerTimerInterval);
+  trackerTimerInterval = null;
+  trackerState = 'paused';
+
+  const pauseBtn = document.getElementById('tracker-pause-btn');
+  if (pauseBtn) pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg> Resume';
+  updateTimerDisplay();
+}
+
+function resumeTrackerSession() {
+  if (trackerState !== 'paused') return;
+  trackerStartTime = new Date();
+  trackerPauseStart = null;
+  trackerState = 'running';
+
+  const pauseBtn = document.getElementById('tracker-pause-btn');
+  if (pauseBtn) pauseBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg> Pause';
+
+  trackerTimerInterval = setInterval(updateTimerDisplay, 1000);
+  updateTimerDisplay();
+}
+
+function endTrackerSession() {
+  if (trackerState === 'idle') return;
+  clearInterval(trackerTimerInterval);
+  trackerTimerInterval = null;
+
+  const durationMs = getElapsedMs();
+  if (durationMs < 1000) {
+    showToast('Session too short to record (less than 1 second).', 'warning');
+    resetTrackerUI();
+    return;
+  }
+
+  const select     = document.getElementById('tracker-course-select');
+  const courseId   = select ? select.value : '';
+  const course     = AppState.courses.find(c => c.id === courseId);
+  const courseName = course ? course.name : 'Unknown Course';
+
+  const now     = new Date();
+  const dateStr = now.toISOString().slice(0, 10);
+  const endTimeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const startTimeStr = trackerStartTime
+    ? new Date(now.getTime() - durationMs).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    : '—';
+
+  const session = {
+    id:          generateId(),
+    courseId,
+    courseName,
+    date:        dateStr,
+    startTime:   startTimeStr,
+    endTime:     endTimeStr,
+    durationMs,
+    durationStr: formatTrackerTime(durationMs),
+  };
+
+  trackerSessions.push(session);
+  saveTrackerSessions();
+  renderTrackerHistory();
+  updateTrackerStats();
+  resetTrackerUI();
+  showToast(`Session saved! ${formatTrackerTime(durationMs)} of ${escHtml(courseName)} recorded.`, 'success');
+}
+
+function resetTrackerUI() {
+  clearInterval(trackerTimerInterval);
+  trackerTimerInterval = null;
+  trackerStartTime     = null;
+  trackerPausedElapsed = 0;
+  trackerPauseStart    = null;
+  trackerState         = 'idle';
+
+  const timerEl  = document.getElementById('tracker-timer');
+  const startBtn = document.getElementById('tracker-start-btn');
+  const pauseBtn = document.getElementById('tracker-pause-btn');
+  const endBtn   = document.getElementById('tracker-end-btn');
+  const select   = document.getElementById('tracker-course-select');
+  const infoEl   = document.getElementById('tracker-session-info');
+
+  if (timerEl)  { timerEl.textContent = '00:00:00'; timerEl.classList.remove('tracker-running'); }
+  if (startBtn) startBtn.style.display = '';
+  if (pauseBtn) pauseBtn.style.display = 'none';
+  if (endBtn)   endBtn.style.display   = 'none';
+  if (select)   select.disabled = false;
+  if (infoEl)   infoEl.textContent = '';
+}
+
+function deleteTrackerSession(id) {
+  const session = trackerSessions.find(s => s.id === id);
+  if (!session) return;
+  if (!confirm(`Delete the ${session.durationStr} session for ${session.courseName} on ${session.date}?`)) return;
+  trackerSessions = trackerSessions.filter(s => s.id !== id);
+  saveTrackerSessions();
+  renderTrackerHistory();
+  updateTrackerStats();
+  showToast('Session deleted.', 'info');
+}
+
+function renderTrackerHistory() {
+  const tbody   = document.getElementById('tracker-history-body');
+  const emptyEl = document.getElementById('tracker-history-empty');
+  const tableEl = document.getElementById('tracker-history-table');
+  if (!tbody) return;
+
+  const sorted = [...trackerSessions].sort((a, b) => {
+    if (b.date !== a.date) return b.date.localeCompare(a.date);
+    return b.startTime.localeCompare(a.startTime);
+  });
+
+  if (!sorted.length) {
+    if (emptyEl) emptyEl.style.display = '';
+    if (tableEl) tableEl.style.display = 'none';
+    tbody.innerHTML = '';
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (tableEl) tableEl.style.display = '';
+
+  tbody.innerHTML = sorted.map(s => `<tr>
+    <td>${escHtml(s.courseName)}</td>
+    <td>${escHtml(s.date)}</td>
+    <td>${escHtml(s.startTime)}</td>
+    <td>${escHtml(s.endTime)}</td>
+    <td>${escHtml(s.durationStr)}</td>
+    <td>
+      <button class="gpa-btn-delete tracker-delete-btn" data-id="${escHtml(s.id)}" aria-label="Delete session">Delete</button>
+    </td>
+  </tr>`).join('');
+
+  tbody.querySelectorAll('.tracker-delete-btn').forEach(btn =>
+    btn.addEventListener('click', () => deleteTrackerSession(btn.dataset.id)));
+}
+
+function updateTrackerStats() {
+  const today     = todayStr();
+  const weekStart = getWeekStart(new Date());
+
+  const todayMs   = trackerSessions
+    .filter(s => s.date === today)
+    .reduce((sum, s) => sum + s.durationMs, 0);
+
+  const weekMs = trackerSessions
+    .filter(s => {
+      const d = new Date(s.date + 'T00:00:00');
+      const weekEnd = new Date(weekStart); weekEnd.setDate(weekEnd.getDate() + 7);
+      return d >= weekStart && d < weekEnd;
+    })
+    .reduce((sum, s) => sum + s.durationMs, 0);
+
+  const count  = trackerSessions.length;
+  const avgMs  = count > 0 ? Math.floor(trackerSessions.reduce((sum, s) => sum + s.durationMs, 0) / count) : 0;
+
+  const todayEl    = document.getElementById('tracker-stat-today');
+  const weekEl     = document.getElementById('tracker-stat-week');
+  const sessionsEl = document.getElementById('tracker-stat-sessions');
+  const avgEl      = document.getElementById('tracker-stat-avg');
+
+  if (todayEl)    todayEl.textContent    = formatTrackerTime(todayMs);
+  if (weekEl)     weekEl.textContent     = formatTrackerTime(weekMs);
+  if (sessionsEl) sessionsEl.textContent = count;
+  if (avgEl)      avgEl.textContent      = formatTrackerTime(avgMs);
+}
+
+function populateTrackerCourseSelect() {
+  const select = document.getElementById('tracker-course-select');
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = '<option value="">Select a course...</option>' +
+    AppState.courses.map(c =>
+      `<option value="${escHtml(c.id)}" ${c.id === current ? 'selected' : ''}>${escHtml(c.name)} (${escHtml(c.code)})</option>`
+    ).join('');
+}
+
+function initStudyTracker() {
+  trackerSessions = loadTrackerSessions();
+
+  const startBtn = document.getElementById('tracker-start-btn');
+  const pauseBtn = document.getElementById('tracker-pause-btn');
+  const endBtn   = document.getElementById('tracker-end-btn');
+
+  startBtn?.addEventListener('click', startTrackerSession);
+  endBtn?.addEventListener('click', endTrackerSession);
+  pauseBtn?.addEventListener('click', () => {
+    if (trackerState === 'running') pauseTrackerSession();
+    else if (trackerState === 'paused') resumeTrackerSession();
+  });
+}
+
+function renderTrackerPage() {
+  if (!trackerInitialized) {
+    initStudyTracker();
+    trackerInitialized = true;
+  }
+  populateTrackerCourseSelect();
+  updateTrackerStats();
+  renderTrackerHistory();
 }
