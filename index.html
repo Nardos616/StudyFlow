@@ -165,6 +165,16 @@
         </span>
         <span class="nav-label">GPA Calculator</span>
       </a>
+      <a href="#" class="nav-link" data-page="tracker" role="menuitem">
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 3l-1.5 2M7 3l1.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">Study Tracker</span>
+      </a>
     </nav>
 
     <!-- Sidebar footer -->
@@ -925,6 +935,94 @@
             <span style="font-size:2.5rem;">🎓</span>
             <h3>No courses added yet</h3>
             <p class="text-muted">Add a course using the form above to start calculating your GPA.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY SESSION TRACKER SECTION -->
+      <section id="tracker" class="page-section" aria-labelledby="tracker-heading">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1 id="tracker-heading" class="page-title">Study Session Tracker</h1>
+            <p class="page-subtitle">Track your study time</p>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="tracker-stats-grid">
+          <div class="tracker-stat-card">
+            <div class="tracker-stat-value" id="tracker-stat-today">0m</div>
+            <div class="tracker-stat-label">Total Today</div>
+          </div>
+          <div class="tracker-stat-card">
+            <div class="tracker-stat-value" id="tracker-stat-week">0m</div>
+            <div class="tracker-stat-label">Total This Week</div>
+          </div>
+          <div class="tracker-stat-card">
+            <div class="tracker-stat-value" id="tracker-stat-sessions">0</div>
+            <div class="tracker-stat-label">Completed Sessions</div>
+          </div>
+          <div class="tracker-stat-card">
+            <div class="tracker-stat-value" id="tracker-stat-avg">0m</div>
+            <div class="tracker-stat-label">Average Duration</div>
+          </div>
+        </div>
+
+        <!-- Active session card -->
+        <div class="tracker-active-card">
+          <h2 class="card-title" style="margin-bottom: 20px;">Active Session</h2>
+          <div class="tracker-course-row">
+            <label class="form-label" for="tracker-course-select">Course</label>
+            <select id="tracker-course-select" class="form-input">
+              <option value="">Select a course...</option>
+            </select>
+          </div>
+          <div id="tracker-timer" class="tracker-timer-display">00:00:00</div>
+          <div id="tracker-session-info" class="tracker-session-info"></div>
+          <div class="tracker-controls">
+            <button id="tracker-start-btn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="5,3 19,12 5,21" fill="currentColor"/>
+              </svg>
+              Start Session
+            </button>
+            <button id="tracker-pause-btn" class="btn btn-secondary" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" fill="currentColor"/>
+                <rect x="14" y="4" width="4" height="16" fill="currentColor"/>
+              </svg>
+              Pause
+            </button>
+            <button id="tracker-end-btn" class="btn btn-danger" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/>
+              </svg>
+              End Session
+            </button>
+          </div>
+        </div>
+
+        <!-- Session history card -->
+        <div class="tracker-history-card">
+          <h2 class="card-title" style="margin-bottom: 20px;">Session History</h2>
+          <div id="tracker-history-empty" class="tracker-empty">
+            <span style="font-size: 2.5rem; display: block; margin-bottom: 12px;">&#9201;&#65039;</span>
+            <p>No study sessions recorded yet. Start a session above!</p>
+          </div>
+          <div class="tracker-table-wrapper">
+            <table class="tracker-table" id="tracker-history-table" style="display:none;">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Date</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Duration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tracker-history-body"></tbody>
+            </table>
           </div>
         </div>
       </section>
