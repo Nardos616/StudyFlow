@@ -1,102 +1,95 @@
-/* ═══════════════════════════════════════════════════════════════
-   StudyFlow – Main Stylesheet
-   ═══════════════════════════════════════════════════════════════ */
+/*           StudyFlow – Main Stylesheet */
 
-/* ───────────────────────────────────────────────────────────────
-   1. CSS CUSTOM PROPERTIES – LIGHT THEME
-─────────────────────────────────────────────────────────────── */
+/*1. CSS CUSTOM PROPERTIES – LIGHT THEME*/
+
 :root {
   /* Brand */
-  --primary:          #6C63FF;
-  --primary-dark:     #5a52d5;
-  --primary-light:    #EDE9FF;
-  --secondary:        #4ECDC4;
-  --secondary-dark:   #3ab5ac;
-  --accent:           #FF6B6B;
+  --primary: #6C63FF;
+  --primary-dark: #5a52d5;
+  --primary-light: #EDE9FF;
+  --secondary: #4ECDC4;
+  --secondary-dark: #3ab5ac;
+  --accent: #FF6B6B;
 
   /* Backgrounds */
-  --bg-main:          #F0F2F5;
-  --bg-card:          #FFFFFF;
-  --bg-sidebar:       #FFFFFF;
+  --bg-main: #F0F2F5;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
   --bg-sidebar-hover: #F4F3FF;
-  --bg-input:         #FFFFFF;
+  --bg-input: #FFFFFF;
 
   /* Text */
-  --text-primary:     #1A1A2E;
-  --text-secondary:   #64748B;
-  --text-muted:       #94A3B8;
-  --text-on-primary:  #FFFFFF;
-  --text-sidebar:     #64748B;
+  --text-primary: #1A1A2E;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --text-on-primary: #FFFFFF;
+  --text-sidebar: #64748B;
   --text-sidebar-active: #6C63FF;
 
   /* Borders */
-  --border:           #E2E8F0;
-  --border-focus:     #6C63FF;
+  --border: #E2E8F0;
+  --border-focus: #6C63FF;
 
   /* Shadows */
-  --shadow:           rgba(0, 0, 0, 0.08);
-  --shadow-md:        rgba(0, 0, 0, 0.12);
-  --shadow-lg:        rgba(0, 0, 0, 0.18);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --shadow-md: rgba(0, 0, 0, 0.12);
+  --shadow-lg: rgba(0, 0, 0, 0.18);
 
   /* Status colours */
-  --success:          #10B981;
-  --success-light:    #D1FAE5;
-  --warning:          #F59E0B;
-  --warning-light:    #FEF3C7;
-  --danger:           #EF4444;
-  --danger-light:     #FEE2E2;
-  --info:             #3B82F6;
-  --info-light:       #DBEAFE;
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --warning: #F59E0B;
+  --warning-light: #FEF3C7;
+  --danger: #EF4444;
+  --danger-light: #FEE2E2;
+  --info: #3B82F6;
+  --info-light: #DBEAFE;
 
   /* Sizing */
-  --sidebar-width:    220px;
+  --sidebar-width: 220px;
   --sidebar-collapsed-width: 60px;
-  --topbar-height:    56px;
-  --radius-sm:        8px;
-  --radius-md:        12px;
-  --radius-lg:        16px;
-  --radius-xl:        20px;
-  --radius-full:      9999px;
+  --topbar-height: 56px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
 
   /* Transitions */
-  --transition-fast:  0.15s ease;
-  --transition-base:  0.25s ease;
-  --transition-slow:  0.35s ease;
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.35s ease;
 }
 
-/* ───────────────────────────────────────────────────────────────
-   2. DARK THEME OVERRIDES
-─────────────────────────────────────────────────────────────── */
+/* 2. DARK THEME OVERRIDES */
 [data-theme="dark"] {
-  --bg-main:          #0F0E17;
-  --bg-card:          #1A1928;
-  --bg-sidebar:       #13121F;
+  --bg-main: #0F0E17;
+  --bg-card: #1A1928;
+  --bg-sidebar: #13121F;
   --bg-sidebar-hover: #1e1c30;
-  --bg-input:         #1A1928;
-  --text-sidebar:     rgba(255,255,255,0.65);
+  --bg-input: #1A1928;
+  --text-sidebar: rgba(255, 255, 255, 0.65);
   --text-sidebar-active: #FFFFFF;
 
-  --text-primary:     #E8E8F0;
-  --text-secondary:   #A0A0B8;
-  --text-muted:       #6B6B88;
+  --text-primary: #E8E8F0;
+  --text-secondary: #A0A0B8;
+  --text-muted: #6B6B88;
 
-  --border:           #2D2B45;
-  --border-focus:     #8B84FF;
+  --border: #2D2B45;
+  --border-focus: #8B84FF;
 
-  --shadow:           rgba(0, 0, 0, 0.3);
-  --shadow-md:        rgba(0, 0, 0, 0.5);
-  --shadow-lg:        rgba(0, 0, 0, 0.65);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-md: rgba(0, 0, 0, 0.5);
+  --shadow-lg: rgba(0, 0, 0, 0.65);
 
-  --primary-light:    #2a2660;
-  --success-light:    #064e3b;
-  --warning-light:    #451a03;
-  --danger-light:     #450a0a;
-  --info-light:       #1e3a5f;
+  --primary-light: #2a2660;
+  --success-light: #064e3b;
+  --warning-light: #451a03;
+  --danger-light: #450a0a;
+  --info-light: #1e3a5f;
 }
 
-/* ───────────────────────────────────────────────────────────────
-   3. RESET & BASE
-─────────────────────────────────────────────────────────────── */
+/* 3. RESET & BASE*/
 *,
 *::before,
 *::after {
@@ -160,7 +153,12 @@ svg {
   max-width: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   line-height: 1.3;
   font-weight: 700;
 }
@@ -191,14 +189,10 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: var(--radius-sm);
 }
 
-/* ───────────────────────────────────────────────────────────────
-   4. LAYOUT – APP CONTAINER
-─────────────────────────────────────────────────────────────── */
+/*4. LAYOUT – APP CONTAINER*/
 /* The layout is sidebar (fixed) + main-wrapper (flex-grows) */
 
-/* ───────────────────────────────────────────────────────────────
-   5. SIDEBAR
-─────────────────────────────────────────────────────────────── */
+/* 5. SIDEBAR */
 .sidebar {
   position: fixed;
   top: 0;
@@ -215,7 +209,7 @@ h1, h2, h3, h4, h5, h6 {
     width var(--transition-slow),
     transform var(--transition-slow),
     background-color var(--transition-slow);
-  box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
 }
 
 /* Collapsed state (desktop) */
@@ -297,7 +291,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   color: #64748B;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   z-index: 999;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
@@ -307,7 +301,7 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(108,99,255,0.35);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.35);
 }
 
 .sidebar-collapse-btn svg {
@@ -419,9 +413,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--primary);
 }
 
-/* ───────────────────────────────────────────────────────────────
-   6. MAIN WRAPPER & TOP BAR
-─────────────────────────────────────────────────────────────── */
+/* 6. MAIN WRAPPER & TOP BAR */
 .main-wrapper {
   margin-left: var(--sidebar-width);
   min-height: 100vh;
@@ -430,7 +422,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: margin-left var(--transition-slow);
 }
 
-.sidebar.sidebar-collapsed ~ .main-wrapper,
+.sidebar.sidebar-collapsed~.main-wrapper,
 .main-wrapper.expanded {
   margin-left: var(--sidebar-collapsed-width);
 }
@@ -529,9 +521,7 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
 }
 
-/* ───────────────────────────────────────────────────────────────
-   7. MAIN CONTENT & PAGE SECTIONS
-─────────────────────────────────────────────────────────────── */
+/* 7. MAIN CONTENT & PAGE SECTIONS*/
 .main-content {
   flex: 1;
   padding: 32px 32px 60px;
@@ -555,6 +545,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -596,9 +587,7 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
 }
 
-/* ───────────────────────────────────────────────────────────────
-   8. BUTTONS
-─────────────────────────────────────────────────────────────── */
+/* 8. BUTTONS*/
 .btn {
   display: inline-flex;
   align-items: center;
@@ -671,9 +660,7 @@ h1, h2, h3, h4, h5, h6 {
   min-width: 38px;
 }
 
-/* ───────────────────────────────────────────────────────────────
-   9. STAT CARDS (DASHBOARD)
-─────────────────────────────────────────────────────────────── */
+/*9. STAT CARDS (DASHBOARD) */
 .stat-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -735,9 +722,9 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.3px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    10. DASHBOARD CARDS / GRID
-─────────────────────────────────────────────────────────────── */
+ */
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -787,9 +774,9 @@ h1, h2, h3, h4, h5, h6 {
   padding: 16px 20px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    11. TODAY'S CLASSES (DASHBOARD WIDGET)
-─────────────────────────────────────────────────────────────── */
+ */
 .today-class-item {
   display: flex;
   align-items: center;
@@ -828,9 +815,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    12. UPCOMING WIDGETS (DASHBOARD)
-─────────────────────────────────────────────────────────────── */
+ */
 .upcoming-item {
   display: flex;
   align-items: flex-start;
@@ -863,9 +850,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    13. ACTIVITY LIST (DASHBOARD)
-─────────────────────────────────────────────────────────────── */
+ */
 .activity-list {
   display: flex;
   flex-direction: column;
@@ -898,9 +885,9 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    14. PROGRESS BARS
-─────────────────────────────────────────────────────────────── */
+ */
 .progress-track {
   height: 10px;
   background: var(--border);
@@ -946,9 +933,9 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    15. FILTER BAR
-─────────────────────────────────────────────────────────────── */
+ */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -1029,9 +1016,9 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    16. COURSES GRID & CARDS
-─────────────────────────────────────────────────────────────── */
+ */
 .courses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1116,9 +1103,9 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 14px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    17. TIMETABLE
-─────────────────────────────────────────────────────────────── */
+ */
 .timetable-wrapper {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -1148,7 +1135,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   text-align: center;
   letter-spacing: 0.3px;
-  border-right: 1px solid rgba(255,255,255,0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .timetable-header:first-child {
@@ -1253,9 +1240,9 @@ h1, h2, h3, h4, h5, h6 {
   background: rgba(255, 255, 255, 0.4);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    18. ASSIGNMENTS LIST
-─────────────────────────────────────────────────────────────── */
+ */
 .assignments-list {
   display: flex;
   flex-direction: column;
@@ -1360,9 +1347,9 @@ h1, h2, h3, h4, h5, h6 {
   flex-shrink: 0;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    19. PRIORITY & STATUS BADGES
-─────────────────────────────────────────────────────────────── */
+ */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1414,9 +1401,9 @@ h1, h2, h3, h4, h5, h6 {
   color: #b45309;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    20. EXAMS LIST
-─────────────────────────────────────────────────────────────── */
+ */
 .exams-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -1500,9 +1487,9 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 12px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    21. TASKS LIST
-─────────────────────────────────────────────────────────────── */
+ */
 .tasks-list {
   display: flex;
   flex-direction: column;
@@ -1590,9 +1577,9 @@ h1, h2, h3, h4, h5, h6 {
   flex-shrink: 0;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    22. CALENDAR
-─────────────────────────────────────────────────────────────── */
+ */
 .calendar-nav {
   display: flex;
   align-items: center;
@@ -1701,10 +1688,21 @@ h1, h2, h3, h4, h5, h6 {
   filter: brightness(1.1);
 }
 
-.cal-event--assignment { background: var(--danger); }
-.cal-event--exam       { background: var(--warning); }
-.cal-event--class      { background: var(--primary); }
-.cal-event--event      { background: var(--secondary); }
+.cal-event--assignment {
+  background: var(--danger);
+}
+
+.cal-event--exam {
+  background: var(--warning);
+}
+
+.cal-event--class {
+  background: var(--primary);
+}
+
+.cal-event--event {
+  background: var(--secondary);
+}
 
 /* Week view */
 .calendar-week-view {
@@ -1723,8 +1721,8 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 12px;
   font-weight: 700;
   background: var(--primary);
-  color: rgba(255,255,255,0.85);
-  border-right: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255, 255, 255, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .week-time-cell {
@@ -1771,14 +1769,25 @@ h1, h2, h3, h4, h5, h6 {
   flex-shrink: 0;
 }
 
-.legend-dot--assignment { background: var(--danger); }
-.legend-dot--exam       { background: var(--warning); }
-.legend-dot--class      { background: var(--primary); }
-.legend-dot--event      { background: var(--secondary); }
+.legend-dot--assignment {
+  background: var(--danger);
+}
 
-/* ───────────────────────────────────────────────────────────────
+.legend-dot--exam {
+  background: var(--warning);
+}
+
+.legend-dot--class {
+  background: var(--primary);
+}
+
+.legend-dot--event {
+  background: var(--secondary);
+}
+
+/* 
    23. GOALS LIST
-─────────────────────────────────────────────────────────────── */
+ */
 .goals-list {
   display: flex;
   flex-direction: column;
@@ -1874,9 +1883,9 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 12px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    24. PROGRESS SECTION – CHARTS
-─────────────────────────────────────────────────────────────── */
+ */
 .progress-charts-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2011,9 +2020,9 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    25. SETTINGS
-─────────────────────────────────────────────────────────────── */
+ */
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -2106,7 +2115,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 22px;
   background: white;
   border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   transition: transform var(--transition-fast);
 }
 
@@ -2114,9 +2123,9 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateX(22px);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    26. MODAL
-─────────────────────────────────────────────────────────────── */
+ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -2355,9 +2364,9 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 4px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    27. TOAST NOTIFICATIONS
-─────────────────────────────────────────────────────────────── */
+ */
 .toast-container {
   position: fixed;
   top: 20px;
@@ -2391,10 +2400,21 @@ h1, h2, h3, h4, h5, h6 {
   animation: toastFadeOut 0.3s ease forwards;
 }
 
-.toast--success { border-left-color: var(--success); }
-.toast--warning { border-left-color: var(--warning); }
-.toast--error   { border-left-color: var(--danger); }
-.toast--info    { border-left-color: var(--info); }
+.toast--success {
+  border-left-color: var(--success);
+}
+
+.toast--warning {
+  border-left-color: var(--warning);
+}
+
+.toast--error {
+  border-left-color: var(--danger);
+}
+
+.toast--info {
+  border-left-color: var(--info);
+}
 
 .toast-icon {
   font-size: 20px;
@@ -2457,6 +2477,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateX(100%);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -2469,6 +2490,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateX(0);
     max-height: 100px;
   }
+
   to {
     opacity: 0;
     transform: translateX(60px);
@@ -2479,13 +2501,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes toastProgress {
-  from { width: 100%; }
-  to   { width: 0%; }
+  from {
+    width: 100%;
+  }
+
+  to {
+    width: 0%;
+  }
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    28. EMPTY STATES
-─────────────────────────────────────────────────────────────── */
+ */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -2530,9 +2557,9 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.6;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    29. CONFIRMATION DIALOG (via modal)
-─────────────────────────────────────────────────────────────── */
+ */
 .confirm-dialog {
   text-align: center;
   padding: 8px 0;
@@ -2564,47 +2591,140 @@ h1, h2, h3, h4, h5, h6 {
   gap: 12px;
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    30. UTILITY CLASSES
-─────────────────────────────────────────────────────────────── */
-.flex         { display: flex; }
-.flex-col     { flex-direction: column; }
-.items-center { align-items: center; }
-.items-start  { align-items: flex-start; }
-.justify-between { justify-content: space-between; }
-.justify-center  { justify-content: center; }
-.flex-1       { flex: 1; }
-.flex-wrap    { flex-wrap: wrap; }
+ */
+.flex {
+  display: flex;
+}
 
-.gap-1  { gap: 4px; }
-.gap-2  { gap: 8px; }
-.gap-3  { gap: 12px; }
-.gap-4  { gap: 16px; }
-.gap-5  { gap: 20px; }
+.flex-col {
+  flex-direction: column;
+}
 
-.mt-1   { margin-top: 4px; }
-.mt-2   { margin-top: 8px; }
-.mt-3   { margin-top: 12px; }
-.mt-4   { margin-top: 16px; }
-.mb-1   { margin-bottom: 4px; }
-.mb-2   { margin-bottom: 8px; }
-.mb-3   { margin-bottom: 12px; }
-.mb-4   { margin-bottom: 16px; }
+.items-center {
+  align-items: center;
+}
 
-.p-1    { padding: 4px; }
-.p-2    { padding: 8px; }
-.p-3    { padding: 12px; }
-.p-4    { padding: 16px; }
+.items-start {
+  align-items: flex-start;
+}
 
-.text-sm    { font-size: 13px; }
-.text-xs    { font-size: 11px; }
-.text-muted { color: var(--text-muted); }
-.text-secondary { color: var(--text-secondary); }
-.font-bold  { font-weight: 700; }
-.font-semibold { font-weight: 600; }
+.justify-between {
+  justify-content: space-between;
+}
 
-.hidden     { display: none !important; }
-.invisible  { visibility: hidden; }
+.justify-center {
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-1 {
+  gap: 4px;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-3 {
+  gap: 12px;
+}
+
+.gap-4 {
+  gap: 16px;
+}
+
+.gap-5 {
+  gap: 20px;
+}
+
+.mt-1 {
+  margin-top: 4px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
+
+.mb-1 {
+  margin-bottom: 4px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-3 {
+  margin-bottom: 12px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+
+.p-1 {
+  padding: 4px;
+}
+
+.p-2 {
+  padding: 8px;
+}
+
+.p-3 {
+  padding: 12px;
+}
+
+.p-4 {
+  padding: 16px;
+}
+
+.text-sm {
+  font-size: 13px;
+}
+
+.text-xs {
+  font-size: 11px;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
 
 .truncate {
   overflow: hidden;
@@ -2612,11 +2732,13 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
 }
 
-.w-full     { width: 100%; }
+.w-full {
+  width: 100%;
+}
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    31. ACTION BUTTONS (EDIT / DELETE)
-─────────────────────────────────────────────────────────────── */
+ */
 .action-btn {
   display: inline-flex;
   align-items: center;
@@ -2647,18 +2769,26 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--danger);
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    32. CARD HOVER LIFT ANIMATION
-─────────────────────────────────────────────────────────────── */
+ */
 @keyframes cardLift {
-  0%   { transform: translateY(0); box-shadow: 0 2px 12px var(--shadow); }
-  100% { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow-md); }
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  100% {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow-md);
+  }
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    33. RESPONSIVE – 1024px
-─────────────────────────────────────────────────────────────── */
+ */
 @media (max-width: 1024px) {
+
   /* Sidebar becomes off-canvas overlay */
   .sidebar {
     transform: translateX(-100%);
@@ -2704,9 +2834,9 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    34. RESPONSIVE – 768px
-─────────────────────────────────────────────────────────────── */
+ */
 @media (max-width: 768px) {
   .main-content {
     padding: 20px 16px 50px;
@@ -2761,8 +2891,13 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   /* Modal padding */
-  .modal-header { padding: 20px 20px 14px; }
-  .modal-body   { padding: 20px 20px 24px; }
+  .modal-header {
+    padding: 20px 20px 14px;
+  }
+
+  .modal-body {
+    padding: 20px 20px 24px;
+  }
 
   /* Toast container */
   .toast-container {
@@ -2773,9 +2908,9 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    35. RESPONSIVE – 480px
-─────────────────────────────────────────────────────────────── */
+ */
 @media (max-width: 480px) {
   .stat-cards-grid {
     grid-template-columns: 1fr;
@@ -2840,9 +2975,9 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ───────────────────────────────────────────────────────────────
+/* 
    36. QUICK ADD DROPDOWN
-─────────────────────────────────────────────────────────────── */
+ */
 .quick-add-wrapper {
   position: relative;
 }
@@ -2894,7 +3029,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--primary);
 }
 
-.quick-add-option + .quick-add-option {
+.quick-add-option+.quick-add-option {
   border-top: 1px solid var(--border);
 }
 
@@ -2999,6 +3134,7 @@ h1, h2, h3, h4, h5, h6 {
    41. PRINT STYLES (BASIC)
 ─────────────────────────────────────────────────────────────── */
 @media print {
+
   .sidebar,
   .top-bar,
   .modal-overlay,
@@ -3061,7 +3197,7 @@ h1, h2, h3, h4, h5, h6 {
 .gpa-summary-card--highlight {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   border-color: transparent;
-  border-top-color: rgba(255,255,255,0.3);
+  border-top-color: rgba(255, 255, 255, 0.3);
 }
 
 .gpa-summary-card--highlight .gpa-stat-value,
@@ -3270,11 +3406,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
-  .tracker-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .tracker-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 480px) {
-  .tracker-stats-grid { grid-template-columns: 1fr; }
+  .tracker-stats-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Stat cards */
@@ -3345,11 +3485,20 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Pulsing animation when timer is running */
 @keyframes trackerPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.75; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
 }
 
-.tracker-running { animation: trackerPulse 2s ease-in-out infinite; }
+.tracker-running {
+  animation: trackerPulse 2s ease-in-out infinite;
+}
 
 /* Controls */
 .tracker-controls {
@@ -3374,7 +3523,9 @@ h1, h2, h3, h4, h5, h6 {
   min-width: 60px;
 }
 
-.tracker-course-row .form-input { flex: 1; }
+.tracker-course-row .form-input {
+  flex: 1;
+}
 
 /* Session info */
 .tracker-session-info {
@@ -3386,7 +3537,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Table wrapper */
-.tracker-table-wrapper { overflow-x: auto; }
+.tracker-table-wrapper {
+  overflow-x: auto;
+}
 
 /* History table */
 .tracker-table {
@@ -3414,11 +3567,17 @@ h1, h2, h3, h4, h5, h6 {
   vertical-align: middle;
 }
 
-.tracker-table tbody tr:last-child td { border-bottom: none; }
+.tracker-table tbody tr:last-child td {
+  border-bottom: none;
+}
 
-.tracker-table tbody tr { transition: background-color var(--transition-fast); }
+.tracker-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
 
-.tracker-table tbody tr:hover { background: var(--bg-main); }
+.tracker-table tbody tr:hover {
+  background: var(--bg-main);
+}
 
 /* Empty state */
 .tracker-empty {
@@ -3437,18 +3596,47 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .tracker-active-card, .tracker-history-card { padding: 20px; }
+
+  .tracker-active-card,
+  .tracker-history-card {
+    padding: 20px;
+  }
 }
 
 @media (max-width: 768px) {
-  .tracker-timer-display { font-size: 2.5rem; padding: 1.5rem 0; }
-  .tracker-course-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .tracker-course-row .form-label { min-width: unset; }
-  .tracker-course-row .form-input { width: 100%; }
+  .tracker-timer-display {
+    font-size: 2.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .tracker-course-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .tracker-course-row .form-label {
+    min-width: unset;
+  }
+
+  .tracker-course-row .form-input {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .tracker-timer-display { font-size: 2rem; padding: 1rem 0; }
-  .tracker-controls { flex-direction: column; align-items: stretch; }
-  .tracker-controls .btn { width: 100%; justify-content: center; }
+  .tracker-timer-display {
+    font-size: 2rem;
+    padding: 1rem 0;
+  }
+
+  .tracker-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tracker-controls .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
