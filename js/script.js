@@ -478,50 +478,116 @@ function renderTodayClasses() {
 function renderUpcomingAssignments() {
   const container = document.getElementById('upcoming-assignments-container');
   if (!container) return;
-  const today = todayStr();
-  const upcoming = AppState.assignments
-    .filter(a => !a.completed)
-    .sort((a, b) => (a.deadline || '').localeCompare(b.deadline || ''))
-    .slice(0, 5);
 
-  if (!upcoming.length) {
+  const pending = AppState.assignments
+    .filter(a => !a.completed)
+    .map(a => {
+      const rawStatus = getDeadlineStatus(a.deadline, a.completed);
+      let category = 'upcoming';
+      if (rawStatus === 'overdue') category = 'overdue';
+      else if (rawStatus === 'due-today' || rawStatus === 'due-soon') category = 'due-soon';
+      return { assignment: a, rawStatus, category };
+    });
+
+  if (!pending.length) {
     container.innerHTML = `<div class="empty-state empty-state--small"><span class="empty-icon">✅</span><p>No pending assignments.</p></div>`;
     return;
   }
 
-  const statusLabel = { overdue: '⚠ Overdue', 'due-today': '⏰ Due Today', 'due-soon': '🔔 Due Soon', upcoming: formatDate };
-  container.innerHTML = upcoming.map(a => {
-    const status = getDeadlineStatus(a.deadline, a.completed);
-    const priorityMap = { high: 'badge-high', medium: 'badge-medium', low: 'badge-low' };
-    const priorityCls = priorityMap[(a.priority || '').toLowerCase()] || 'badge-medium';
-    let statusHtml;
-    if (status === 'overdue') statusHtml = `<span class="badge badge-overdue">⚠ Overdue</span>`;
-    else if (status === 'due-today') statusHtml = `<span class="badge badge-due-today">⏰ Due Today</span>`;
-    else if (status === 'due-soon') statusHtml = `<span class="badge badge-due-soon">🔔 Due Soon</span>`;
-    else statusHtml = `<span class="text-muted text-xs">${a.deadline ? formatDate(a.deadline) : 'No deadline'}</span>`;
+  // Counts across all existing incomplete assignments
+  const counts = { overdue: 0, 'due-soon': 0, upcoming: 0 };
+  pending.forEach(item => { counts[item.category]++; });
 
-    const course = getCourseById(a.courseId);
-    const courseText = course ? escHtml(course.name) : '';
+  // Sort by category urgency, then earliest deadline (assignments without deadlines last)
+  const categoryOrder = { overdue: 0, 'due-soon': 1, upcoming: 2 };
+  const sorted = pending.sort((x, y) => {
+    const catDiff = categoryOrder[x.category] - categoryOrder[y.category];
+    if (catDiff !== 0) return catDiff;
+    const dx = x.assignment.deadline || '9999-12-31';
+    const dy = y.assignment.deadline || '9999-12-31';
+    return dx.localeCompare(dy);
+  });
 
-    return `<div class="dash-assignment-item" data-id="${escHtml(a.id)}">
-      <button class="dash-assignment-check" data-id="${escHtml(a.id)}" aria-label="Mark complete" title="Mark complete">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
-      </button>
-      <div class="dash-assignment-info">
-        <span class="dash-assignment-title">${escHtml(a.title)}</span>
-        <div class="dash-assignment-meta">
-          ${courseText ? `<span class="text-xs text-muted">${courseText}</span>` : ''}
-          <span class="badge ${priorityCls}">${escHtml(a.priority || '')}</span>
-          ${statusHtml}
+  // Display a maximum of 3 assignments in the dashboard section
+  const visible = sorted.slice(0, 3);
+
+  const CATEGORIES = [
+    { key: 'overdue',  label: 'Overdue' },
+    { key: 'due-soon', label: 'Due Soon' },
+    { key: 'upcoming', label: 'Upcoming' },
+  ];
+
+  const summaryHtml = `
+    <div class="ao-summary" aria-label="Assignment status summary">
+      ${CATEGORIES.map(cat => `
+        <div class="ao-summary-pill ao-summary-pill--${cat.key}">
+          <span class="ao-summary-dot" aria-hidden="true"></span>
+          <span class="ao-summary-label">${cat.label}</span>
+          <span class="ao-summary-count">${counts[cat.key]}</span>
         </div>
-      </div>
+      `).join('')}
     </div>`;
+
+  const groupsHtml = CATEGORIES.map(cat => {
+    const groupItems = visible.filter(item => item.category === cat.key);
+    if (!groupItems.length) return '';
+
+    const itemsHtml = groupItems.map(({ assignment: a, rawStatus }) => {
+      const course = getCourseById(a.courseId);
+      const courseName = course ? escHtml(course.name) : 'No Course';
+      const deadlineText = a.deadline ? formatDate(a.deadline) : 'No deadline';
+      const priorityText = a.priority ? escHtml(a.priority) : 'Unspecified';
+      const priorityKey = (a.priority || '').toLowerCase();
+      const priorityCls = priorityKey === 'high' ? 'badge-high' : priorityKey === 'low' ? 'badge-low' : 'badge-medium';
+
+      let statusLabelText = 'Upcoming';
+      let statusCls = 'ao-status--upcoming';
+      if (rawStatus === 'overdue') {
+        statusLabelText = 'Overdue';
+        statusCls = 'ao-status--overdue';
+      } else if (rawStatus === 'due-today') {
+        statusLabelText = 'Due Today';
+        statusCls = 'ao-status--due-soon';
+      } else if (rawStatus === 'due-soon') {
+        statusLabelText = 'Due Soon';
+        statusCls = 'ao-status--due-soon';
+      }
+
+      return `<div class="dash-assignment-item dash-assignment-item--${cat.key}" data-id="${escHtml(a.id)}">
+        <button class="dash-assignment-check" data-id="${escHtml(a.id)}" aria-label="Mark complete" title="Mark complete">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="dash-assignment-info">
+          <div class="dash-assignment-top">
+            <span class="dash-assignment-title">${escHtml(a.title)}</span>
+            <span class="badge ao-status-badge ${statusCls}">${statusLabelText}</span>
+          </div>
+          <div class="dash-assignment-meta">
+            <span class="ao-meta-course">${courseName}</span>
+            <span class="ao-meta-deadline">📅 ${escHtml(deadlineText)}</span>
+            <span class="badge ${priorityCls}">${priorityText}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+      <div class="ao-group ao-group--${cat.key}">
+        <div class="ao-group-header">
+          <span class="ao-group-title">${cat.label}</span>
+          <span class="ao-group-line" aria-hidden="true"></span>
+        </div>
+        <div class="ao-group-list">
+          ${itemsHtml}
+        </div>
+      </div>`;
   }).join('');
+
+  container.innerHTML = summaryHtml + groupsHtml;
 
   container.querySelectorAll('.dash-assignment-check').forEach(btn => {
     btn.addEventListener('click', () => {
       toggleAssignment(btn.dataset.id);
-      // Re-render dashboard widgets after toggle
       renderUpcomingAssignments();
       updateStatCards();
     });
