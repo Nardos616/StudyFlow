@@ -622,6 +622,17 @@ h6 {
   margin-top: 4px;
 }
 
+.welcome-tagline {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.welcome-tagline + .page-subtitle {
+  margin-top: 2px;
+}
+
 .page-actions {
   display: flex;
   align-items: center;
