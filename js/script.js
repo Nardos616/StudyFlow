@@ -838,6 +838,7 @@ function saveCourse(data, id) {
   saveState();
   renderCourses();
   updateStatCards();
+  renderRecentActivities();
   closeModal();
 }
 
@@ -1185,6 +1186,8 @@ function saveAssignment(data, id) {
   saveState();
   applyAssignmentFilters();
   updateStatCards();
+  renderUpcomingAssignments();
+  renderRecentActivities();
   closeModal();
 }
 
@@ -1402,6 +1405,8 @@ function saveExam(data, id) {
   saveState();
   renderExaminations();
   updateStatCards();
+  renderUpcomingExams();
+  renderRecentActivities();
   closeModal();
 }
 
@@ -1557,6 +1562,8 @@ function saveTask(data, id) {
   saveState();
   applyTaskFilters();
   updateStatCards();
+  renderWeeklyProgress();
+  renderRecentActivities();
   closeModal();
 }
 
@@ -2358,43 +2365,71 @@ function checkNotifications() {
    SECTION 19 – INITIALIZATION
    ============================================================ */
 
+function openQuickAddModal() {
+  const html = `
+    <p class="quick-add-modal-subtitle">Choose what you want to add to StudyFlow:</p>
+    <div class="quick-add-modal-grid" role="group" aria-label="Quick Add options">
+      <button type="button" class="quick-add-modal-option" data-action="assignment">
+        <span class="quick-add-modal-icon" aria-hidden="true">📝</span>
+        <span class="quick-add-modal-text">
+          <span class="quick-add-modal-title">Add Assignment</span>
+          <span class="quick-add-modal-desc">Track deadlines &amp; priorities</span>
+        </span>
+      </button>
+      <button type="button" class="quick-add-modal-option" data-action="task">
+        <span class="quick-add-modal-icon" aria-hidden="true">✅</span>
+        <span class="quick-add-modal-text">
+          <span class="quick-add-modal-title">Add Study Task</span>
+          <span class="quick-add-modal-desc">Plan your daily study items</span>
+        </span>
+      </button>
+      <button type="button" class="quick-add-modal-option" data-action="exam">
+        <span class="quick-add-modal-icon" aria-hidden="true">🎓</span>
+        <span class="quick-add-modal-text">
+          <span class="quick-add-modal-title">Add Exam</span>
+          <span class="quick-add-modal-desc">Schedule upcoming exams</span>
+        </span>
+      </button>
+      <button type="button" class="quick-add-modal-option" data-action="course">
+        <span class="quick-add-modal-icon" aria-hidden="true">📖</span>
+        <span class="quick-add-modal-text">
+          <span class="quick-add-modal-title">Add Course</span>
+          <span class="quick-add-modal-desc">Create a new course</span>
+        </span>
+      </button>
+    </div>`;
+
+  openModal('Quick Add', html, () => {});
+
+  const modalBody = document.getElementById('modal-body');
+  if (!modalBody) return;
+
+  modalBody.querySelectorAll('.quick-add-modal-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const action = opt.dataset.action;
+      if (action === 'assignment') openAddAssignmentModal();
+      else if (action === 'task')  openAddTaskModal();
+      else if (action === 'exam')  openAddExamModal();
+      else if (action === 'course') openAddCourseModal();
+    });
+  });
+}
+
 function attachQuickAddDropdown() {
   const btn = document.getElementById('dashboard-quick-add');
   const dropdown = document.getElementById('quick-add-dropdown');
-  if (!btn || !dropdown) return;
+  if (!btn) return;
+
+  // Hide legacy dropdown if still present in DOM
+  if (dropdown) {
+    dropdown.classList.remove('quick-add-open');
+    dropdown.setAttribute('aria-hidden', 'true');
+  }
 
   btn.addEventListener('click', e => {
     e.stopPropagation();
-    const isOpen = dropdown.classList.contains('quick-add-open');
-    dropdown.classList.toggle('quick-add-open', !isOpen);
-    btn.setAttribute('aria-expanded', String(!isOpen));
-  });
-
-  dropdown.querySelectorAll('.quick-add-option').forEach(opt => {
-    opt.addEventListener('click', e => {
-      e.stopPropagation();
-      dropdown.classList.remove('quick-add-open');
-      btn.setAttribute('aria-expanded', 'false');
-      const action = opt.dataset.action;
-      if (action === 'course') {
-        showPage('courses');
-        openAddCourseModal();
-      } else if (action === 'assignment') {
-        showPage('assignments');
-        openAddAssignmentModal();
-      } else if (action === 'exam') {
-        showPage('examinations');
-        openAddExamModal();
-      } else if (action === 'task') {
-        showPage('tasks');
-        openAddTaskModal();
-      }
-    });
-  });
-
-  document.addEventListener('click', () => {
-    dropdown.classList.remove('quick-add-open');
-    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    openQuickAddModal();
   });
 }
 
