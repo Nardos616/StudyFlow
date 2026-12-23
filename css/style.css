@@ -3380,6 +3380,60 @@ h6 {
 }
 
 /* ───────────────────────────────────────────────────────────────
+   40. DASHBOARD STUDY TRACKER SUMMARY
+─────────────────────────────────────────────────────────────── */
+.study-tracker-summary-card {
+  margin-top: 20px;
+}
+
+.tracker-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tracker-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.tracker-summary-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.tracker-summary-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tracker-summary-value--accent {
+  color: var(--primary);
+}
+
+.tracker-summary-value--course {
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .tracker-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
    40. COURSE CARD HOVER POLISH
 ─────────────────────────────────────────────────────────────── */
 .course-card:hover {
