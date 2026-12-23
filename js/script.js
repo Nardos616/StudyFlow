@@ -421,6 +421,7 @@ function renderDashboard() {
   renderUpcomingExams();
   renderRecentActivities();
   renderWeeklyProgress();
+  renderDashboardStudyTrackerSummary();
   setWelcomeInfo();
 }
 
@@ -2835,6 +2836,7 @@ function endTrackerSession() {
   saveTrackerSessions();
   renderTrackerHistory();
   updateTrackerStats();
+  renderDashboardStudyTrackerSummary();
   resetTrackerUI();
   showToast(`Session saved! ${formatTrackerTime(durationMs)} of ${escHtml(courseName)} recorded.`, 'success');
 }
@@ -2870,6 +2872,7 @@ function deleteTrackerSession(id) {
   saveTrackerSessions();
   renderTrackerHistory();
   updateTrackerStats();
+  renderDashboardStudyTrackerSummary();
   showToast('Session deleted.', 'info');
 }
 
@@ -2962,6 +2965,48 @@ function initStudyTracker() {
     if (trackerState === 'running') pauseTrackerSession();
     else if (trackerState === 'paused') resumeTrackerSession();
   });
+}
+
+function renderDashboardStudyTrackerSummary() {
+  const container = document.getElementById('dashboard-tracker-summary');
+  if (!container) return;
+
+  const sessions = trackerInitialized ? trackerSessions : loadTrackerSessions();
+  const today = todayStr();
+  const todaySessions = sessions.filter(s => s && s.date === today);
+
+  if (!todaySessions.length) {
+    container.innerHTML = `<div class="empty-state empty-state--small">
+      <span class="empty-icon">⏱️</span>
+      <p>No study sessions yet today. Start your first session!</p>
+    </div>`;
+    return;
+  }
+
+  const totalTodayMs = todaySessions.reduce((sum, s) => sum + (Number(s.durationMs) || 0), 0);
+  const completedCount = todaySessions.length;
+
+  // Most recent completed session (sessions are appended chronologically; prefer latest entry today)
+  const mostRecent = todaySessions[todaySessions.length - 1];
+  const recentCourse = (mostRecent.courseId && getCourseById(mostRecent.courseId)?.name)
+    || mostRecent.courseName
+    || 'Unknown Course';
+
+  container.innerHTML = `
+    <div class="tracker-summary-grid">
+      <div class="tracker-summary-item">
+        <span class="tracker-summary-label">Total Study Time Today</span>
+        <span class="tracker-summary-value tracker-summary-value--accent">${escHtml(formatTrackerTime(totalTodayMs))}</span>
+      </div>
+      <div class="tracker-summary-item">
+        <span class="tracker-summary-label">Completed Sessions Today</span>
+        <span class="tracker-summary-value">${completedCount}</span>
+      </div>
+      <div class="tracker-summary-item">
+        <span class="tracker-summary-label">Most Recently Studied</span>
+        <span class="tracker-summary-value tracker-summary-value--course">${escHtml(recentCourse)}</span>
+      </div>
+    </div>`;
 }
 
 function renderTrackerPage() {
