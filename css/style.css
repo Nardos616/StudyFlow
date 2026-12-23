@@ -311,7 +311,8 @@ h6 {
 /* Nav links */
 .sidebar-nav {
   flex: 1;
-  padding: 6px 10px;
+  min-height: 0;
+  padding: 6px 10px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -323,6 +324,47 @@ h6 {
 
 .sidebar-nav::-webkit-scrollbar {
   display: none;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.nav-group:last-child {
+  margin-bottom: 0;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 6px 12px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity var(--transition-slow), height var(--transition-slow), padding var(--transition-slow);
+}
+
+.sidebar.sidebar-collapsed .nav-section-label {
+  opacity: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.sidebar.sidebar-collapsed .nav-group {
+  margin-bottom: 0;
+}
+
+.sidebar.sidebar-collapsed .nav-group + .nav-group {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 6px;
 }
 
 .nav-link {
